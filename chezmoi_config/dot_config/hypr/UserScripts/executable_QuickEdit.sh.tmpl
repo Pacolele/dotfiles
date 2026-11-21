@@ -1,0 +1,66 @@
+#!/bin/bash
+# Rofi menu for Quick Edit / View of Settings (SUPER E)
+
+# define your preferred text editor and terminal to use
+editor=${EDITOR:-nano}
+terminal=({{ if eq .terminal "wezterm" }}wezterm start --{{ else }}alacritty -e{{ end }})
+
+configs="$HOME/.config/hypr/configs"
+UserConfigs="$HOME/.config/hypr/UserConfigs"
+rofidir="$HOME/.config/rofi/launchers/type-1"
+menu(){
+  printf "1. edit Env-variables\n"
+  printf "2. edit Window-Rules\n"
+  printf "3. edit Startup_Apps\n"
+  printf "4. edit User-Keybinds\n"
+  printf "5. edit Monitors\n"
+  printf "6. edit Laptop-Keybinds\n"
+  printf "7. edit User-Settings\n"
+  printf "8. edit Decorations & Animations\n"
+  printf "9. edit Workspace-Rules\n"
+  printf "10. edit Default-Settings\n"
+  printf "11. edit Default-Keybinds\n"
+}
+
+main() {
+    choice=$(menu | rofi -i -dmenu -config ~/.config/rofi/config-compact.rasi -theme "$rofidir/style-5.rasi"  | cut -d. -f1)
+    case $choice in
+        1)
+            "${terminal[@]}" "$editor" "$UserConfigs/ENVariables.conf"
+            ;;
+        2)
+            "${terminal[@]}" "$editor" "$UserConfigs/WindowRules.conf"
+            ;;
+        3)
+            "${terminal[@]}" "$editor" "$UserConfigs/Startup_Apps.conf"
+            ;;
+        4)
+            "${terminal[@]}" "$editor" "$UserConfigs/UserKeybinds.conf"
+            ;;
+        5)
+            "${terminal[@]}" "$editor" "$UserConfigs/Monitors.conf"
+            ;;
+        6)
+            "${terminal[@]}" "$editor" "$UserConfigs/Laptops.conf"
+            ;;
+        7)
+            "${terminal[@]}" "$editor" "$UserConfigs/UserSettings.conf"
+            ;;
+        8)
+            "${terminal[@]}" "$editor" "$UserConfigs/UserDecorAnimations.conf"
+            ;;
+        9)
+            "${terminal[@]}" "$editor" "$UserConfigs/WorkspaceRules.conf"
+            ;;            
+		10)
+            "${terminal[@]}" "$editor" "$configs/Settings.conf"
+            ;;
+        11)
+            "${terminal[@]}" "$editor" "$configs/Keybinds.conf"
+            ;;
+        *)
+            ;;
+    esac
+}
+
+main

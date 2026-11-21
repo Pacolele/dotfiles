@@ -1,0 +1,88 @@
+version = 1
+
+{{ if .java -}}
+[envs.openjdk]
+channels = ["conda-forge"]
+dependencies = { openjdk = "17.*" }
+exposed = { jar = "jar", jarsigner = "jarsigner", java = "java", javac = "javac", javadoc = "javadoc", javap = "javap", jcmd = "jcmd", jconsole = "jconsole", jdb = "jdb", jdeprscan = "jdeprscan", jdeps = "jdeps", jfr = "jfr", jhsdb = "jhsdb", jimage = "jimage", jinfo = "jinfo", jlink = "jlink", jmap = "jmap", jmod = "jmod", jpackage = "jpackage", jps = "jps", jrunscript = "jrunscript", jshell = "jshell", jstack = "jstack", jstat = "jstat", jstatd = "jstatd", keytool = "keytool", rmiregistry = "rmiregistry", serialver = "serialver" }
+{{ end -}}
+
+[envs.nvim]
+channels = ["conda-forge"]
+dependencies = { nvim = "*" }
+exposed = { nvim = "nvim" }
+
+[envs.tmux]
+channels = ["conda-forge"]
+dependencies = { tmux = "*" }
+exposed = { tmux = "tmux" }
+
+[envs.fd-find]
+channels = ["conda-forge"]
+dependencies = { fd-find = "*" }
+exposed = { fd = "fd" }
+
+{{ if .java -}}
+[envs.jdk21]
+channels = ["conda-forge"]
+dependencies = { openjdk = "21.*" }
+exposed = { java21 = "java", javac21 = "javac" }
+{{ end -}}
+
+[envs.ripgrep]
+channels = ["conda-forge"]
+dependencies = { ripgrep = "*" }
+exposed = { rg = "rg" }
+
+[envs.eza]
+channels = ["conda-forge"]
+dependencies = { eza = "*" }
+exposed = { eza = "eza" }
+
+{{ if .java -}}
+[envs.maven]
+channels = ["conda-forge"]
+dependencies = { maven = "*" }
+exposed = { mvn = "mvn", mvnDebug = "mvnDebug", mvnyjp = "mvnyjp" }
+{{ end -}}
+
+{{ if and (eq .platform "linux") (ne (get . "linuxProfile") "wsl") -}}
+[envs.xclip]
+channels = ["conda-forge"]
+dependencies = { xclip = "*" }
+exposed = { xclip = "xclip", xclip-copyfile = "xclip-copyfile", xclip-cutfile = "xclip-cutfile", xclip-pastefile = "xclip-pastefile" }
+{{ end -}}
+
+[envs.tealdeer]
+channels = ["conda-forge"]
+dependencies = { tealdeer = "*" }
+exposed = { tldr = "tldr" }
+
+{{ if and (eq .platform "linux") (ne (get . "linuxProfile") "wsl") -}}
+[envs.xdotool]
+channels = ["conda-forge"]
+dependencies = { xdotool = "*" }
+exposed = { xdotool = "xdotool" }
+{{ end -}}
+
+{{ if .java -}}
+[envs.jdk25]
+channels = ["conda-forge"]
+dependencies = { openjdk = "25.*" }
+exposed = { java25 = "java", javac25 = "javac" }
+{{ end -}}
+
+[envs.chezmoi]
+channels = ["conda-forge"]
+dependencies = { chezmoi = "*" }
+exposed = { chezmoi = "chezmoi" }
+
+[envs.fzf]
+channels = ["conda-forge"]
+dependencies = { fzf = "*" }
+exposed = { fzf = "fzf" }
+
+[envs.zoxide]
+channels = ["conda-forge"]
+dependencies = { zoxide = "*" }
+exposed = { zoxide = "zoxide" }

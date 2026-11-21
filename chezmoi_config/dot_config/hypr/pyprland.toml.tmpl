@@ -1,0 +1,12 @@
+[pyprland]
+
+plugins = [
+  "scratchpads",
+  "magnify",
+]
+
+[scratchpads.term]
+animation = "fromTop"
+command = "{{ if eq .terminal "wezterm" }}wezterm start{{ else }}alacritty{{ end }} --class dropterm"
+class = "dropterm"
+size = "75% 60%"

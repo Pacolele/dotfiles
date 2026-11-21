@@ -1,0 +1,13 @@
+{{ if eq .platform "macos" -}}
+#!/usr/bin/env bash
+# Rebuild when the upstream helper sources or build script change.
+{{ range glob (joinPath .chezmoi.sourceDir "dot_config/sketchybar/helper/*") -}}
+# {{ base . }} {{ include (joinPath "dot_config/sketchybar/helper" (base .)) | sha256sum }}
+{{ end -}}
+set -euo pipefail
+if ! xcode-select -p >/dev/null 2>&1; then
+  echo "SketchyBar Island helpers require Xcode Command Line Tools. Run xcode-select --install, then chezmoi apply." >&2
+  exit 1
+fi
+bash "$HOME/.config/sketchybar/helper/build.sh"
+{{ end -}}

@@ -1,0 +1,32 @@
+{{ if ne .platform "macos" -}}
+.config/aerospace
+.config/aerospace/**
+.config/sketchybar
+.config/sketchybar/**
+.config/raycast
+.config/raycast/**
+.config/code
+.config/code/**
+{{ end -}}
+{{ if ne .terminal "alacritty" -}}
+.config/alacritty
+.config/alacritty/**
+{{ end -}}
+{{ if ne .terminal "wezterm" -}}
+.config/wezterm
+.config/wezterm/**
+{{ end -}}
+{{ if or (ne .platform "linux") (ne (get . "linuxProfile") "local") -}}
+.config/hypr
+.config/hypr/**
+.config/waybar
+.config/waybar/**
+.config/rofi
+.config/rofi/**
+.local/share/fonts/rofi
+.local/share/fonts/rofi/**
+{{ end -}}
+{{ if ne .platform "linux" -}}
+.local
+.local/**
+{{ end -}}

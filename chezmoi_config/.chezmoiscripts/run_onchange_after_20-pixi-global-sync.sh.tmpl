@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Install/remove pixi global tools to match ~/.pixi/manifests/pixi-global.toml.
+# Re-runs whenever the manifest changes.
+# manifest hash: {{ includeTemplate "dot_pixi/manifests/pixi-global.toml.tmpl" . | sha256sum }}
+set -euo pipefail
+
+# pixi bundles its own CA certs and ignores the system trust store. On machines
+# behind a TLS-inspecting proxy (e.g. Zscaler), the corporate root CA lives in
+# the system bundle, so point pixi at it to avoid SSL verification failures.
+if [[ -r /etc/ssl/certs/ca-certificates.crt ]]; then
+  export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+  export REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+fi
+
+if command -v pixi >/dev/null 2>&1; then
+  pixi global sync
+else
+  "$HOME/.pixi/bin/pixi" global sync
+fi
+

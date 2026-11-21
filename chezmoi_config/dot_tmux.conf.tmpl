@@ -1,0 +1,145 @@
+# =============================================================================
+# tmux configuration
+# =============================================================================
+
+# --- Default Shell (system zsh; must be listed in /etc/shells) ---
+set-option -g default-shell "{{ if stat "/usr/bin/zsh" }}/usr/bin/zsh{{ else }}/bin/zsh{{ end }}"
+
+# --- PATH for tmux-spawned shells (incl. display-popup pickers) ---
+# Popups run via a non-login shell that does NOT source ~/.zprofile, so tools
+# installed under ~/.pixi/bin or ~/.local/bin (e.g. fzf on WSL) would be missing.
+# chezmoi renders the absolute home path at apply time ({{ .chezmoi.homeDir }}).
+set-environment -g PATH "{{ .chezmoi.homeDir }}/.pixi/bin:{{ .chezmoi.homeDir }}/.local/bin:{{ .chezmoi.homeDir }}/.fzf/bin:{{ if eq .platform "macos" }}/opt/homebrew/bin:{{ end }}/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
+# --- Prefix Key: Ctrl+a ---
+unbind C-b
+set-option -g prefix C-a
+bind C-a send-prefix
+
+# --- General Settings ---
+set -g base-index 1
+setw -g pane-base-index 1
+set -g renumber-windows on
+
+# Window 0 acts as "10" (last in order, like i3/sway)
+bind 0 select-window -t :10
+set -g history-limit 50000
+set -g display-time 4000
+set -g status-interval 5
+set -g focus-events on
+set -sg escape-time 10
+
+# True color support
+set -g default-terminal "tmux-256color"
+set -ga terminal-overrides ",xterm-256color:Tc"
+
+# --- Clipboard integration ---
+# Let tmux talk to the system clipboard (emits OSC 52, relayed by the terminal
+# to the host clipboard). Required for copy/paste to reach outside tmux.
+set -g set-clipboard on
+set -ga terminal-features ",*:clipboard"
+# Allow escape sequences (incl. clipboard/paste framing) through to apps.
+set -g allow-passthrough on
+
+# --- Mouse Support ---
+set -g mouse on
+
+# --- Vi Mode (copy mode) ---
+setw -g mode-keys vi
+
+# Vi-style copy mode bindings
+bind -T copy-mode-vi v send-keys -X begin-selection
+bind -T copy-mode-vi V send-keys -X select-line
+bind -T copy-mode-vi C-v send-keys -X rectangle-toggle
+{{ if eq (get . "linuxProfile") "wsl" -}}
+# WSL: pipe the selection to the Windows clipboard via clip.exe.
+bind -T copy-mode-vi y send-keys -X copy-pipe-and-cancel "clip.exe"
+bind -T copy-mode-vi MouseDragEnd1Pane send-keys -X copy-pipe-and-cancel "clip.exe"
+{{- else if eq .platform "macos" -}}
+bind -T copy-mode-vi y send-keys -X copy-pipe-and-cancel "pbcopy"
+bind -T copy-mode-vi MouseDragEnd1Pane send-keys -X copy-pipe-and-cancel "pbcopy"
+{{- else -}}
+# Linux: copy to the system clipboard (via set-clipboard/OSC 52).
+bind -T copy-mode-vi y send-keys -X copy-selection-and-cancel
+bind -T copy-mode-vi MouseDragEnd1Pane send-keys -X copy-selection-and-cancel
+{{- end }}
+bind -T copy-mode-vi Escape send-keys -X cancel
+
+# Enter copy mode with prefix + [
+bind [ copy-mode
+
+# --- Vim-style Pane Navigation ---
+bind h select-pane -L
+bind j select-pane -D
+bind k select-pane -U
+bind l select-pane -R
+
+# Pane resizing with vim keys
+bind -r H resize-pane -L 5
+bind -r J resize-pane -D 5
+bind -r K resize-pane -U 5
+bind -r L resize-pane -R 5
+
+# --- Window Splits (intuitive keys) ---
+bind | split-window -h -c "#{pane_current_path}"
+bind - split-window -v -c "#{pane_current_path}"
+unbind '"'
+unbind %
+
+# New window keeps current path
+bind c new-window -c "#{pane_current_path}"
+
+# --- Window Switcher (prefix+w) ---
+# Flat window list for current session, j/k to navigate, l/Space/Enter to select, Ctrl+K to kill
+bind w display-popup -E -w 40% -h 40% "tmux list-windows -F '#{window_index}:#{window_name}' | fzf --reverse --no-info --header='Switch window (Ctrl-K: kill)' --bind 'l:accept,space:accept' --bind 'ctrl-k:execute-silent(tmux kill-window -t {1})+reload(tmux list-windows -F \"#{window_index}:#{window_name}\")' | cut -d: -f1 | xargs -r -I{} tmux select-window -t {}"
+
+# --- Session Switcher (prefix+s) ---
+# Flat session list, j/k to navigate, l/Space/Enter to select, Ctrl+K to kill (except current)
+bind s display-popup -E -w 40% -h 40% "tmux list-sessions -F '#{session_name}' | fzf --reverse --no-info --header='Switch session (Ctrl-K: kill)' --bind 'l:accept,space:accept' --bind 'ctrl-k:execute-silent(tmux kill-session -t {})+reload(tmux list-sessions -F \"#{session_name}\")' | xargs -r -I{} tmux switch-client -t {}"
+
+# --- Rename Window (prefix+m) ---
+bind m command-prompt -I "#{window_name}" -p "Rename window '#{window_name}' to:" "rename-window '%%'"
+
+# --- Reload Config ---
+# Kill pane immediately
+bind x kill-pane
+
+bind r source-file ~/.tmux.conf \; display-message "Config reloaded!"
+
+# --- Plugins (TPM) ---
+set-environment -g TMUX_PLUGIN_MANAGER_PATH "{{ .chezmoi.homeDir }}/.tmux/plugins/"
+set -gu @tpm_plugins
+set -g @plugin 'tmux-plugins/tpm'
+set -g @plugin 'tmux-plugins/tmux-resurrect'
+set -g @plugin 'vaaleyard/tmux-dotbar'
+# Continuum appends its autosave hook to the theme's status-right.
+set -g @plugin 'tmux-plugins/tmux-continuum'
+
+# Catppuccin Macchiato
+set -g @tmux-dotbar-bg '#1e2030'
+# Macchiato Yellow (#eed49f) blended 60% over Mantle (#1e2030).
+set -g @tmux-dotbar-fg '#9b8c73'
+set -g @tmux-dotbar-fg-current '#8aadf4'
+set -g @tmux-dotbar-fg-session '#8aadf4'
+set -g @tmux-dotbar-fg-prefix '#c6a0f6'
+set -g @tmux-dotbar-bold-current-window true
+set -g @tmux-dotbar-rounded true
+set -g @tmux-dotbar-position bottom
+set -g @tmux-dotbar-right true
+set -g @tmux-dotbar-status-right '#[fg=#a6da95] %H:%M #[default]'
+setw -g window-status-current-style default
+
+# Restore the default format when reloading over the old two-row layout.
+set -gu status-format
+set -g status on
+
+# Resurrect settings - save/restore sessions
+set -g @resurrect-capture-pane-contents 'on'
+set -g @resurrect-strategy-nvim 'session'
+
+# Continuum - auto save & restore
+set -g @continuum-restore 'on'
+set -g @continuum-save-interval '15'
+
+# --- Initialize TPM (keep at the very bottom) ---
+run '~/.tmux/plugins/tpm/tpm'

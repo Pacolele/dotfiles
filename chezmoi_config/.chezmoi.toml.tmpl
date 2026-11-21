@@ -1,0 +1,61 @@
+{{- $platforms := list "linux" "macos" -}}
+{{- if eq .chezmoi.os "darwin" -}}
+{{-   $platforms = list "macos" "linux" -}}
+{{- end -}}
+{{- $platform := env "DOTFILES_INSTALL_PLATFORM" -}}
+{{- if not $platform -}}
+{{-   $platform = promptChoiceOnce . "platform" "platform" $platforms -}}
+{{- end -}}
+{{- $profile := "macos" -}}
+{{- $java := true -}}
+{{- if eq $platform "linux" -}}
+{{-   $profiles := list "local" "aws" "wsl" -}}
+{{-   if or (contains "microsoft" (lower (get .chezmoi.kernel "osrelease"))) (contains "wsl" (lower (get .chezmoi.kernel "osrelease"))) -}}
+{{-     $profiles = list "wsl" "local" "aws" -}}
+{{-   else if get . "work" -}}
+{{-     $profiles = list "aws" "local" "wsl" -}}
+{{-   end -}}
+{{-   $profile = env "DOTFILES_INSTALL_LINUX_PROFILE" -}}
+{{-   if not $profile -}}
+{{-     $profile = promptChoiceOnce . "linuxProfile" "linux profile" $profiles -}}
+{{-   end -}}
+{{- else -}}
+{{-   $javaChoice := env "DOTFILES_INSTALL_JAVA" -}}
+{{-   if $javaChoice -}}
+{{-     $java = eq $javaChoice "true" -}}
+{{-   else -}}
+{{-     $java = promptBoolOnce . "java" "install Java and Maven" false -}}
+{{-   end -}}
+{{- end -}}
+{{- $terminal := env "DOTFILES_INSTALL_TERMINAL" -}}
+{{- if not $terminal -}}
+{{-   $terminal = promptChoiceOnce . "terminal" "terminal" (list "alacritty" "wezterm") -}}
+{{- end -}}
+{{- $awsSsoSession := "" -}}
+{{- $awsProfile := "" -}}
+{{- $awsM3dsaOwner := "" -}}
+{{- $awsM3msaOwner := "" -}}
+{{- if eq $profile "aws" -}}
+{{-   $awsSsoSession = promptStringOnce . "awsSsoSession" "aws sso session" -}}
+{{-   $awsProfile = promptStringOnce . "awsProfile" "aws profile" -}}
+{{-   $awsM3dsaOwner = promptStringOnce . "awsM3dsaOwner" "m3dsa owner account" -}}
+{{-   $awsM3msaOwner = promptStringOnce . "awsM3msaOwner" "m3msa owner account" -}}
+{{- end -}}
+sourceDir = {{ .chezmoi.workingTree | quote }}
+
+[diff]
+pager = "less -R"
+
+[data]
+platform = {{ $platform | quote }}
+{{- if eq $platform "linux" }}
+linuxProfile = {{ $profile | quote }}
+{{- end }}
+terminal = {{ $terminal | quote }}
+java = {{ $java }}
+{{- if eq $profile "aws" }}
+awsSsoSession = {{ $awsSsoSession | quote }}
+awsProfile = {{ $awsProfile | quote }}
+awsM3dsaOwner = {{ $awsM3dsaOwner | quote }}
+awsM3msaOwner = {{ $awsM3msaOwner | quote }}
+{{- end }}

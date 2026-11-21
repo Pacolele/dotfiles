@@ -1,0 +1,59 @@
+# Alacritty Configuration
+
+# Import Catppuccin theme
+[general]
+import = ["~/.config/alacritty/themes/catppuccin-macchiato.toml"]
+
+[env]
+TERM = "xterm-256color"
+
+[terminal.shell]
+program = "{{ if eq .platform "macos" }}/bin/zsh{{ else }}zsh{{ end }}"
+args = ["--login"]
+
+[window]
+padding = { x = 8, y = 8 }
+{{ if eq .platform "macos" -}}
+decorations = "Buttonless"
+opacity = 0.91
+blur = true
+{{ else -}}
+decorations = "Full"
+{{ end -}}
+startup_mode = "Windowed"
+dynamic_title = true
+
+[scrolling]
+history = 10000
+multiplier = 3
+
+[font]
+size = {{ if eq .platform "macos" }}16.0{{ else }}14.0{{ end }}
+
+[font.normal]
+family = "{{ if eq .platform "macos" }}JetBrainsMono Nerd Font{{ else }}FiraMono Nerd Font{{ end }}"
+style = "Regular"
+
+[font.bold]
+family = "{{ if eq .platform "macos" }}JetBrainsMono Nerd Font{{ else }}FiraMono Nerd Font{{ end }}"
+style = "Bold"
+
+[font.italic]
+family = "{{ if eq .platform "macos" }}JetBrainsMono Nerd Font{{ else }}FiraMono Nerd Font{{ end }}"
+style = "Regular"
+
+[font.bold_italic]
+family = "{{ if eq .platform "macos" }}JetBrainsMono Nerd Font{{ else }}FiraMono Nerd Font{{ end }}"
+style = "Bold"
+
+[cursor]
+style = { shape = "Block", blinking = "On" }
+unfocused_hollow = true
+
+# window.opacity: Set to 1.0 for fully opaque, lower for transparency
+# (requires compositor support)
+
+[selection]
+save_to_clipboard = true
+
+
