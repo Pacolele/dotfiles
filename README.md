@@ -16,7 +16,7 @@ Use **↑/↓** to move, **Enter** to select, and **Esc** to cancel. Choose **ma
 | Profile | Included |
 | --- | --- |
 | macOS | AeroSpace, SketchyBar Island, Raycast extensions and VS Code styling. AeroSpace opens the selected terminal with Cmd+Enter and starts JankyBorders with Catppuccin Macchiato colors. |
-| Linux local | Hyprland, Waybar and Rofi. Hyprland uses the selected terminal for its shortcut, startup and scratchpad. |
+| Linux local | Hyprland, Waybar with Mechabar, and Rofi. The selected terminal is used by Hyprland and Mechabar's terminal-based menus. |
 | Linux AWS | CodeArtifact token refresh, Atlas and M3 shell shortcuts, and software OpenGL rendering. The installer prompts for the AWS SSO session, CLI profile and CodeArtifact account IDs. |
 | Linux WSL | Shell tools and tmux with Windows clipboard integration via `clip.exe`. Terminal config is written inside WSL. For a Windows-native terminal, use the generated config as a starting point and adapt its shell and paths on Windows. |
 
@@ -39,7 +39,9 @@ Install the selected terminal app and the desktop apps you use through your syst
 
 SketchyBar Island uses Catppuccin Macchiato blue in dark mode and Catppuccin Latte in light mode. Install SketchyBar, Hack Nerd Font, and `media-control` for the media island. Chezmoi builds the Swift helpers using Xcode Command Line Tools. Run `sketchybar --reload` after applying updates. The Wi-Fi and calendar popups may prompt for macOS permissions. [SketchyBar Island](https://github.com/garamnohhh/sketchybar-island)
 
-Linux local uses the original Hyprland and Waybar configs, including their monitor settings and desktop utilities. Install Hyprland, Waybar, Rofi, fontconfig and Pyprland for the desktop and scratchpad. Check `~/.config/hypr/UserConfigs/Monitors.conf` against your hardware.
+Linux local installs Mechabar with Catppuccin Mocha and a system tray on fresh Waybar setups. Install GoogleSansCode Nerd Font for Mechabar's icons and typography. On Arch Linux, the updates widget uses `checkupdates` from `pacman-contrib`. Chezmoi preserves existing Waybar setups and lets you edit the installed Mechabar layout and stylesheet at `~/.config/waybar/config.jsonc` and `~/.config/waybar/style.css`. The previous layouts are in `linux/waybar/`. [Mechabar](https://github.com/sejjy/mechabar)
+
+Install Hyprland, Waybar, Rofi, fontconfig and Pyprland for the desktop and scratchpad. Check `~/.config/hypr/UserConfigs/Monitors.conf` against your hardware.
 
 ## Shell, tmux and Java
 

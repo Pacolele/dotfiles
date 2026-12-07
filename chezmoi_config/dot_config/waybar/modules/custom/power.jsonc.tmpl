@@ -1,0 +1,7 @@
+{
+	"custom/power": {
+		"format": "󰤄",
+		"on-click": "{{ if eq .terminal "wezterm" }}wezterm start --{{ else }}alacritty -e{{ end }} ~/.config/waybar/scripts/power",
+		"tooltip-format": "Power Menu"
+	}
+}

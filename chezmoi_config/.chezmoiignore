@@ -19,12 +19,24 @@
 {{ if or (ne .platform "linux") (ne (get . "linuxProfile") "local") -}}
 .config/hypr
 .config/hypr/**
-.config/waybar
-.config/waybar/**
 .config/rofi
 .config/rofi/**
 .local/share/fonts/rofi
 .local/share/fonts/rofi/**
+{{ end -}}
+{{- $waybarDir := joinPath .chezmoi.destDir ".config/waybar" -}}
+{{- $waybar := lstat $waybarDir -}}
+{{- $installedMechabar := stat (joinPath $waybarDir ".dotfiles-mechabar") -}}
+{{- /* Install Mechabar as a default and preserve existing Waybar setups. */ -}}
+{{ if or (ne .platform "linux") (ne (get . "linuxProfile") "local")
+    (and $waybar (not $waybar.isDir))
+    (lstat (joinPath $waybarDir "config"))
+    (and (not $installedMechabar) (or
+        (lstat (joinPath $waybarDir "config.jsonc"))
+        (lstat (joinPath $waybarDir "modules"))
+        (lstat (joinPath $waybarDir "style.css")))) -}}
+.config/waybar
+.config/waybar/**
 {{ end -}}
 {{ if ne .platform "linux" -}}
 .local

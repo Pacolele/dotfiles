@@ -41,8 +41,11 @@ if [ ! -f ~/.config/hypr/.initial_startup_done ]; then
     # initiate the kb_layout (for some reason) waybar cant launch it
     "$scriptsDir/SwitchKeyboardLayout.sh" > /dev/null 2>&1 &
 
-    # Initial waybar style
-	if [ -f "$waybar_style" ]; then
+    # Use the fallback only when Waybar has no existing configuration or style.
+	if [ -f "$waybar_style" ] &&
+	    [ ! -e "$HOME/.config/waybar/config" ] && [ ! -L "$HOME/.config/waybar/config" ] &&
+	    [ ! -e "$HOME/.config/waybar/config.jsonc" ] && [ ! -L "$HOME/.config/waybar/config.jsonc" ] &&
+	    [ ! -e "$HOME/.config/waybar/style.css" ] && [ ! -L "$HOME/.config/waybar/style.css" ]; then
     	ln -sf "$waybar_style" "$HOME/.config/waybar/style.css"
 
 		# Refreshing waybar, swaync, rofi etc. 
