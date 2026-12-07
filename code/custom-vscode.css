@@ -121,8 +121,8 @@
 /* Project Title */
 .titlebar-left {
     justify-content: flex-start !important;
-    flex-grow: 0 !important;
-    width: auto !important;
+    /* flex-grow: 0 !important; */
+    /* width: auto !important; */
 }
 
 /* Search Label */

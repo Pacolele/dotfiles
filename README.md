@@ -20,7 +20,7 @@ Use **↑/↓** to move, **Enter** to select, and **Esc** to cancel. Choose **ma
 | Linux AWS | CodeArtifact token refresh, Atlas and M3 shell shortcuts, and software OpenGL rendering. The installer prompts for the AWS SSO session, CLI profile and CodeArtifact account IDs. |
 | Linux WSL | Shell tools and tmux with Windows clipboard integration via `clip.exe`. Terminal config is written inside WSL. For a Windows-native terminal, use the generated config as a starting point and adapt its shell and paths on Windows. |
 
-The installer bootstraps chezmoi if needed, stores choices in the local chezmoi config, and applies the selected profile. It backs up files and symlinks it replaces to `~/.dotfiles-backup/`. The previous checkout at `~/dotfiles-aws` can stay in place.
+The installer bootstraps chezmoi if needed, stores choices in the local chezmoi config, and applies the selected profile. It backs up files and symlinks it replaces to `~/.dotfiles-backup/`.
 
 For unattended setup, supply each applicable answer.
 

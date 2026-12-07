@@ -2,7 +2,6 @@
 
 # Aerospace workspace integration for SketchyBar
 # This script handles workspace switching and visual updates
-echo "[space.sh] NAME=$NAME SENDER=$SENDER FW=$FOCUSED_WORKSPACE WS_ID=${NAME#space.}" >>/tmp/sb_space.log
 source "$CONFIG_DIR/colors.sh" # Loads all defined colors
 
 # Get the workspace ID from the item name (space.1, space.2, etc.)
@@ -49,6 +48,13 @@ if [ "$SENDER" = "aerospace_workspace_change" ] || [ "$SENDER" = "mouse.clicked"
 
   # Also update the app display for this workspace
   update_workspace_apps
+
+  WINDOW_COUNT=$(aerospace list-windows --workspace "$WORKSPACE_ID" --json | jq 'length')
+  if [ "$WINDOW_COUNT" -eq 0 ]; then
+    sketchybar --set "$NAME" drawing=off
+  else
+    sketchybar --set "$NAME" drawing=on
+  fi
 fi
 
 # Handle mouse hover effects (only for mouse events)

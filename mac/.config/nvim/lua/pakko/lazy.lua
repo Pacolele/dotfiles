@@ -16,7 +16,10 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
-require("lazy").setup({ { "LazyVim/LazyVim", import = "lazyvim.plugins" }, { import = "pakko.plugins" } }, {
+require("lazy").setup({
+  { "LazyVim/LazyVim", import = "lazyvim.plugins" },
+  { import = "pakko.plugins" },
+}, {
   install = { colorscheme = { "tokyonight", "habamax", "nightfox", "catppuccin" } },
   checker = {
     enabled = true, -- check for plugin updates periodically
