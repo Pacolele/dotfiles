@@ -145,7 +145,14 @@ while IFS= read -r line; do
   fi
 done <<< "$changes"
 
-chezmoi_cmd apply
+if [[ -t 0 && -t 1 ]]; then
+  printf '\nIf chezmoi asks about a conflict, type a shortcut and press Enter.\n'
+  printf '  (a) Overwrite all   (o) Overwrite   (d) Diff\n'
+  printf '  (s) Skip            (S) Skip all conflicts   (q) Quit\n\n'
+  chezmoi_cmd apply --no-tty --no-pager
+else
+  chezmoi_cmd apply
+fi
 
 echo ""
 if [[ -x /usr/bin/zsh ]]; then
